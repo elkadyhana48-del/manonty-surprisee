@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Hana & Manonty ♡</title>
+<style>
+:root{--pink:#f8b9ce;--deep:#b94d78;--pale:#fff3f7;--ink:#71334d}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(135deg,#fff4f8,#fbd5e2);min-height:100vh}
+.hidden{display:none!important}
+main{width:min(900px,92%);margin:auto;padding:28px 0 60px}
+.card{background:#ffffffd9;border:1px solid #fff;border-radius:28px;padding:30px;box-shadow:0 12px 40px #a94c6c18;text-align:center}
+h1{font-size:clamp(2rem,7vw,4rem);margin:10px 0;color:var(--deep)}
+h2{color:var(--deep);font-size:2rem}
+p{line-height:1.7;font-size:1.08rem}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;font:12px Arial,sans-serif;color:#b66b89}
+input{padding:14px 16px;border:1px solid #e8a9c0;border-radius:999px;font-size:1rem;width:min(280px,100%);outline:none;text-align:center}
+button{border:0;border-radius:999px;background:var(--deep);color:white;padding:13px 25px;font-size:1rem;cursor:pointer;margin:8px}
+button:hover{filter:brightness(1.08)}
+.error{color:#a32650;font:14px Arial,sans-serif;min-height:20px}
+.decor{font-size:1.6rem;letter-spacing:8px}
+section{margin-top:24px}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.photo{min-height:190px;border-radius:20px;background:linear-gradient(145deg,#f9c8d9,#fff0f5);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#9b5571;font:14px Arial,sans-serif}
+.photo img{width:100%;height:100%;min-height:190px;object-fit:cover}
+.note{background:#fff5f8;border-radius:22px;padding:24px;text-align:left;white-space:pre-line}
+footer{text-align:center;margin-top:28px;font-size:1.1rem}
+@media(max-width:560px){.card{padding:22px 17px}.gallery{grid-template-columns:1fr 1fr}.photo{min-height:140px}.photo img{min-height:140px}}
+</style>
+</head>
+<body>
+<main>
+  <section id="gate" class="card">
+    <div class="decor">♡ ✿ ♡</div>
+    <p class="eyebrow">a tiny new year surprise</p>
+    <h1>For My Manonty</h1>
+    <p>Before you come in… what's our secret password?</p>
+    <input id="pass" type="password" placeholder="type the password">
+    <br><button onclick="enter()">Unlock my surprise ♡</button>
+    <div id="error" class="error"></div>
+    <p style="font-size:.9rem">made with lots of love & pink glitter</p>
+  </section>
+
+  <div id="inside" class="hidden">
+    <section class="card">
+      <div class="decor">🎀 ✨ 💗 ✨ 🎀</div>
+      <p class="eyebrow">to my forever favourite</p>
+      <h1>Happy New Year!</h1>
+      <p>New year, same us, and hopefully a million more memories together.</p>
+    </section>
+
+    <section class="card">
+      <h2>Our little memories ♡</h2>
+      <p>Some moments I never want to forget.</p>
+      <div class="gallery">
+        <div class="photo"><img src="photo1.jpg" alt="Our memory 1"></div>
+        <div class="photo"><img src="photo2.jpg" alt="Our memory 2"></div>
+        <div class="photo"><img src="photo3.jpg" alt="Our memory 3"></div>
+        <div class="photo"><img src="photo4.jpg" alt="Our memory 4"></div>
+      </div>
+      <p style="font-size:.85rem"></p>
+    </section>
+
+    <section class="card">
+      <h2>A little letter for you 💌</h2>
+      <div class="note">My girl,
+
+Four years. FOUR YEARS! It’s crazy how much time has passed and how many memories we’ve made together. When I think about all the moments we’ve shared, I can’t help but feel so grateful that I have you in my life.
+
+I don’t think words will ever be enough to explain how much you mean to me. You’ve been part of so many chapters of my life, from the happiest moments to the most ordinary days that somehow became special just because you were there.
+
+Thank you for every laugh, every conversation, every memory, and every little moment. Thank you for being someone I can be myself around and someone whose presence makes life a little sweeter.
+
+I hope this new year brings you happiness, success, love, new adventures, answered prayers, and dreams coming true. You deserve every beautiful thing life has to offer.
+
+I want more pictures, more late-night talks, more spontaneous plans, more laughter, and more memories. Four years already, and I hope we have countless more stories waiting for us.
+
+No matter how much life changes or where it takes us, I hope we never lose what we have.
+
+Four years down, and so many more memories to make.
+
+I love you endlessly, Manonty. Happy New Year!
+
+Forever grateful for you,
+Hana 🎀
+
+Love you lots. Here's to another year of us! ♡</div>
+    </section>
+    <footer>with love, <strong>[hana]</strong> ♡</footer>
+  </div>
+</main>
+<script>
+const SECRET = "2023"; // Change this to your own secret password.
+function enter(){
+  const typed=document.getElementById('pass').value;
+  if(typed===SECRET){
+    document.getElementById('gate').classList.add('hidden');
+    document.getElementById('inside').classList.remove('hidden');
+  }else{
+    document.getElementById('error').textContent="Hmm… that's not it. Try again ♡";
+  }
+}
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
+</script>
+</body>
+</html>
